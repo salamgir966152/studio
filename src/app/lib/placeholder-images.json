@@ -1,0 +1,11 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-editor",
+      "description": "Clean modern writing environment",
+      "imageUrl": "https://picsum.photos/seed/writing/1200/600",
+      "imageHint": "modern workspace"
+    }
+  ]
+}
