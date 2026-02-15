@@ -1,11 +1,16 @@
-
 {
   "placeholderImages": [
     {
       "id": "hero-editor",
-      "description": "Clean modern writing environment",
-      "imageUrl": "https://picsum.photos/seed/writing/1200/600",
-      "imageHint": "modern workspace"
+      "description": "Professional Indian creative workspace",
+      "imageUrl": "https://picsum.photos/seed/proedit-india/1200/600",
+      "imageHint": "modern office"
+    },
+    {
+      "id": "empty-suggestions",
+      "description": "Abstract creative spark",
+      "imageUrl": "https://picsum.photos/seed/spark/400/300",
+      "imageHint": "creative inspiration"
     }
   ]
 }

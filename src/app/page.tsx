@@ -1,18 +1,15 @@
-
 "use client"
 
-import React, { useState, useCallback } from 'react';
+import React, { useState } from 'react';
+import Image from 'next/image';
 import { EditorToolbar } from '@/components/EditorToolbar';
 import { RevisionItem } from '@/components/RevisionItem';
 import { Textarea } from '@/components/ui/textarea';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Separator } from '@/components/ui/separator';
 import { 
-  Sparkles, 
   FileText, 
   History, 
   Info, 
-  ArrowRight, 
   CheckCircle2, 
   Layers,
   ArrowUpRight
@@ -23,12 +20,15 @@ import { styleImprovement } from '@/ai/flows/style-improvement';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function ProEditPage() {
   const [text, setText] = useState<string>('');
   const [corrections, setCorrections] = useState<GrammarAndSpellingCorrectionOutput['corrections']>([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const { toast } = useToast();
+
+  const emptySuggestionsImg = PlaceHolderImages.find(img => img.id === 'empty-suggestions');
 
   const handleTextChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setText(e.target.value);
@@ -81,7 +81,6 @@ export default function ProEditPage() {
   };
 
   const applyCorrection = (original: string, suggestion: string, index: number) => {
-    // Basic replacement logic
     const newText = text.replace(original, suggestion);
     setText(newText);
     const newCorrections = [...corrections];
@@ -126,7 +125,7 @@ export default function ProEditPage() {
             <Layers className="h-6 w-6 text-white" />
           </div>
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-foreground">ProEdit <span className="text-primary">India</span></h1>
+            <h1 className="text-xl font-bold tracking-tight text-foreground">ProEdit <span className="text-accent">India</span></h1>
             <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-semibold">AI Writing Studio</p>
           </div>
         </div>
@@ -134,7 +133,7 @@ export default function ProEditPage() {
         <div className="hidden md:flex items-center gap-6 text-sm font-medium text-muted-foreground">
           <a href="#" className="hover:text-primary transition-colors">Workspace</a>
           <a href="#" className="hover:text-primary transition-colors">Resources</a>
-          <Button variant="outline" size="sm" className="gap-2">
+          <Button variant="outline" size="sm" className="gap-2 border-primary/20 hover:border-primary">
             Support <ArrowUpRight className="h-3 w-3" />
           </Button>
         </div>
@@ -155,9 +154,9 @@ export default function ProEditPage() {
           />
           
           <div className="flex-1 p-8 md:p-12 overflow-auto bg-[#FAFAFC]">
-            <div className="max-w-3xl mx-auto w-full min-h-full bg-white rounded-xl shadow-lg border border-border/40 p-10 relative">
+            <div className="max-w-3xl mx-auto w-full min-h-full bg-white rounded-xl shadow-xl border border-border/40 p-10 relative">
               <div className="absolute top-4 left-4 flex items-center gap-2 text-[10px] text-muted-foreground uppercase tracking-widest font-semibold">
-                <FileText className="h-3 w-3" />
+                <FileText className="h-3 w-3 text-primary" />
                 Document Workspace
               </div>
               <Textarea 
@@ -185,7 +184,7 @@ export default function ProEditPage() {
         <aside className="w-full md:w-[380px] bg-background flex flex-col border-l">
           <div className="p-4 border-b bg-white flex items-center gap-2">
             <History className="h-4 w-4 text-primary" />
-            <h2 className="font-semibold text-sm">Review Suggestions</h2>
+            <h2 className="font-semibold text-sm text-foreground">Review Suggestions</h2>
             {corrections.length > 0 && (
               <span className="ml-auto bg-primary/10 text-primary text-[10px] px-2 py-0.5 rounded-full font-bold">
                 {corrections.length}
@@ -195,14 +194,22 @@ export default function ProEditPage() {
 
           <ScrollArea className="flex-1 p-4 bg-[#F8F9FA]">
             {corrections.length === 0 ? (
-              <div className="h-full flex flex-col items-center justify-center text-center p-8 space-y-4">
-                <div className="bg-accent h-16 w-16 rounded-full flex items-center justify-center">
-                  <Sparkles className="h-8 w-8 text-primary/40" />
-                </div>
+              <div className="h-full flex flex-col items-center justify-center text-center p-8 space-y-6">
+                {emptySuggestionsImg && (
+                  <div className="relative w-48 h-32 rounded-lg overflow-hidden shadow-md">
+                    <Image 
+                      src={emptySuggestionsImg.imageUrl} 
+                      alt={emptySuggestionsImg.description}
+                      fill
+                      className="object-cover"
+                      data-ai-hint={emptySuggestionsImg.imageHint}
+                    />
+                  </div>
+                )}
                 <div>
                   <h3 className="font-semibold text-sm text-foreground">No active suggestions</h3>
-                  <p className="text-xs text-muted-foreground mt-1 max-w-[200px]">
-                    Run the "Fix Grammar" tool to see AI suggestions here.
+                  <p className="text-xs text-muted-foreground mt-1 max-w-[220px]">
+                    Run the "Fix Grammar" tool to see AI-powered suggestions here.
                   </p>
                 </div>
                 <Button 
@@ -210,7 +217,7 @@ export default function ProEditPage() {
                   size="sm" 
                   onClick={handleCheckGrammar} 
                   disabled={isProcessing || !text.trim()}
-                  className="mt-2"
+                  className="mt-2 border-primary/20 hover:border-primary text-primary"
                 >
                   Analyze Text
                 </Button>
@@ -236,12 +243,12 @@ export default function ProEditPage() {
           <div className="p-6 bg-white border-t">
             <Card className="bg-primary/5 border-primary/10 shadow-none">
               <CardContent className="p-4 space-y-3">
-                <div className="flex items-center gap-2 text-primary font-semibold text-xs">
+                <div className="flex items-center gap-2 text-primary font-bold text-xs">
                   <Info className="h-3.5 w-3.5" />
                   AI Intelligence
                 </div>
                 <p className="text-[11px] leading-relaxed text-muted-foreground">
-                  ProEdit uses Gemini 2.5 Flash to ensure your writing is clear, professional, and impactul. Apply suggestions individually or use "Clarify" for a full sweep.
+                  ProEdit uses Gemini 2.5 Flash to ensure your writing is clear, professional, and impactful.
                 </p>
               </CardContent>
             </Card>
